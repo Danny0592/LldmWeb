@@ -666,3 +666,7 @@ Desarrollador de software.
 ---
 
 LLDM Cantos | Backend & iOS
+
+## Despliegue automático
+
+El backend está configurado en Render para realizar despliegues automáticos cuando se integran cambios en la rama `main` del repositorio.
