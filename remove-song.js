@@ -75,7 +75,7 @@ try {
     console.log(`   Total de canciones antes: ${totalAntes}`);
     console.log(`   Total de canciones ahora: ${canciones.length}`);
     console.log('\n📝 Próximos pasos:');
-    console.log('   1. Opcional: Elimina el PDF de Server/public/ si ya no lo necesitas');
+    console.log('   1. Opcional: Elimina el PDF de public/ si ya no lo necesitas');
     console.log('   2. Haz commit y push a Git:');
     console.log(`      git add database/songs.json`);
     if (cancionEliminada.url && cancionEliminada.url.startsWith('/')) {
