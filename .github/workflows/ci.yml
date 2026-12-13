@@ -42,3 +42,6 @@ jobs:
           curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:3000/health
           curl --fail http://localhost:3000/canciones
           curl --fail http://localhost:3000/A_donde_ire.pdf -o /tmp/partitura.pdf
+
+      - name: Test branch protection
+        run: exit 1
