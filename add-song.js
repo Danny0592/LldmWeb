@@ -71,7 +71,7 @@ try {
     console.log(`   URL: ${url}`);
     console.log(`   Total de canciones: ${canciones.length}`);
     console.log('\n📝 Próximos pasos:');
-    console.log('   1. Asegúrate de tener el PDF en Server/public/');
+    console.log('   1. Asegúrate de tener el PDF en public/');
     console.log('   2. Haz commit y push a Git:');
     console.log(`      git add database/songs.json public/${nombreArchivoLimpio}`);
     console.log(`      git commit -m "Agregar canción: ${titulo}"`);
