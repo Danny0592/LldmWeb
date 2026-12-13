@@ -43,5 +43,3 @@ jobs:
           curl --fail http://localhost:3000/canciones
           curl --fail http://localhost:3000/A_donde_ire.pdf -o /tmp/partitura.pdf
 
-      - name: Test branch protection
-        run: exit 1
