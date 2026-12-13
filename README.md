@@ -44,6 +44,7 @@ nativo para iOS desarrollado en Xcode.
 - [Administración de canciones](#administración-de-canciones)
 - [Proyecto iOS](#proyecto-ios)
 - [Despliegue](#despliegue)
+- [CI/CD](#cicd)
 - [Seguridad](#seguridad)
 - [Documentación adicional](#documentación-adicional)
 - [Flujo de trabajo con Git](#flujo-de-trabajo-con-git)
@@ -517,6 +518,27 @@ flowchart LR
 El despliegue automático depende de la configuración
 del servicio en Render.
 
+## CI/CD
+
+### Integración continua con GitHub Actions
+
+El workflow [`Backend CI`](.github/workflows/ci.yml) se ejecuta en los pull requests dirigidos a `main` y en cada push a `main`. El job `Validate backend` usa Ubuntu y Node.js 22 para realizar estas comprobaciones.
+
+1. Instala las dependencias con `npm ci`.
+2. Ejecuta `npm audit --audit-level=moderate`. Una vulnerabilidad de severidad moderada o superior hace fallar ese paso.
+3. Comprueba la sintaxis de `index.js` con `node --check index.js`.
+4. Inicia el servidor con `npm start` y comprueba por HTTP `/health`, `/canciones` y `/A_donde_ire.pdf` en el puerto `3000`. La solicitud a `/health` reintenta la conexión mientras arranca el servidor.
+
+### Despliegue y revisión en producción
+
+Render se encarga del despliegue automático del backend cuando se integran cambios en `main`, según la configuración del servicio. El frontend se sirve desde Vercel.
+
+1. En GitHub Actions, comprueba que la ejecución de `Backend CI` para el commit integrado terminó correctamente.
+2. En Render, comprueba que el despliegue figura como `Live`. Abre [`/health`](https://lldmweb.onrender.com/health), [`/canciones`](https://lldmweb.onrender.com/canciones) y [`A_donde_ire.pdf`](https://lldmweb.onrender.com/A_donde_ire.pdf).
+3. En [la aplicación web de Vercel](https://lldmcantos-web.vercel.app), busca el canto «A donde iré» y comprueba que su partitura abre en el visor.
+
+En la validación del [PR #4](https://github.com/Danny0592/LldmWeb/pull/4), integrado con el commit `15d1f2a`, la ejecución #3 de GitHub Actions terminó correctamente en 9 segundos. Se observó el despliegue `Live` en Render y se comprobó el acceso a `/health`, al catálogo y al PDF en Render, así como la apertura de la partitura desde Vercel.
+
 ## Seguridad
 
 Actualmente, el servidor utiliza CORS con acceso desde
@@ -618,7 +640,7 @@ chore: update dependencies
 - [ ] Implementar pruebas de integración.
 - [ ] Mejorar la configuración de CORS.
 - [ ] Incorporar validación de datos.
-- [ ] Implementar CI/CD para pruebas.
+- [x] Implementar validación automática básica del backend con GitHub Actions.
 - [ ] Incorporar monitoreo.
 
 ### Fase 4 - Proyecto iOS
@@ -666,7 +688,3 @@ Desarrollador de software.
 ---
 
 LLDM Cantos | Backend & iOS
-
-## Despliegue automático
-
-El backend está configurado en Render para realizar despliegues automáticos cuando se integran cambios en la rama `main` del repositorio.
