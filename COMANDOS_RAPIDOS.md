@@ -1,126 +1,57 @@
-# ⚡ Comandos Rápidos para Subir el Proyecto a GitHub
+# Desarrollo y revisión del backend
 
-## 📍 Tu Situación Actual
+Trabaja desde la raíz de LldmWeb. Comprueba el remoto y el estado antes de cambiar de rama. Si hay trabajo pendiente, consérvalo y continúa en su rama cuando corresponda.
 
-- **Repositorio:** `https://github.com/Danny0592/lldmcantos-server.git`
-- **Estado:** Solo `Server/` está en GitHub
-- **Objetivo:** Subir todo el proyecto (iOS + Server) al mismo repositorio
-
----
-
-## 🚀 Solución Rápida (Copia y Pega Estos Comandos)
-
-### Paso 1: Ir a la raíz del proyecto
-```bash
-cd /Users/danielortizmillan/Desktop/LldmCantos
+```sh
+git remote -v
+git status -sb
+git diff
+git diff --cached
 ```
 
-### Paso 2: Inicializar Git en la raíz
-```bash
-git init
+## Crear una rama
+
+Para una tarea nueva con el árbol limpio, adapta el nombre al cambio.
+
+```sh
+git fetch origin
+git switch -c feature/agregar-canto origin/main
 ```
 
-### Paso 3: Conectar con tu repositorio existente
-```bash
-git remote add origin https://github.com/Danny0592/lldmcantos-server.git
+## Pruebas locales
+
+Con Node.js 22 ejecuta estos comandos.
+
+```sh
+npm ci
+npm audit --audit-level=moderate
+node --check index.js
+npm start
 ```
 
-### Paso 4: Traer el contenido existente (Server/)
-```bash
-git pull origin main --allow-unrelated-histories
+En otra terminal verifica el estado, el número esperado de entradas y la partitura de control. El punto de partida es 618 canciones. Ajusta la expectativa según las altas y bajas.
+
+```sh
+curl -fsS http://localhost:3000/health
+curl -fsS http://localhost:3000/canciones | node -pe "JSON.parse(require('fs').readFileSync(0)).length"
+curl -fsS http://localhost:3000/A_donde_ire.pdf -o /dev/null -w '%{http_code}\n'
+git diff HEAD --check
+git status --short
 ```
 
-### Paso 5: Agregar todos los archivos del proyecto
-```bash
-git add .
+Detén el servidor con Ctrl+C.
+
+## Publicar la rama para revisión
+
+Prepara solo los archivos de la tarea. Este ejemplo corresponde al [alta](AGREGAR_CANCION.md).
+
+```sh
+git add -- database/songs.json public/Nuevo_canto.pdf
+git diff --cached --stat
+git diff --cached --check
+git diff --cached -- database/songs.json
+git commit -m "feat: agregar Nuevo canto"
+git push -u origin HEAD
 ```
 
-### Paso 6: Verificar qué se va a subir
-```bash
-git status
-```
-
-### Paso 7: Hacer commit con todos los cambios
-```bash
-git commit -m "Agregar proyecto completo de iOS (app, modelos, vistas, servicios)"
-```
-
-### Paso 8: Subir todo a GitHub
-```bash
-git push -u origin main
-```
-
----
-
-## ✅ Todo en Un Solo Bloque (Copia Todo)
-
-```bash
-cd /Users/danielortizmillan/Desktop/LldmCantos && \
-git init && \
-git remote add origin https://github.com/Danny0592/lldmcantos-server.git && \
-git pull origin main --allow-unrelated-histories && \
-git add . && \
-git commit -m "Agregar proyecto completo de iOS" && \
-git push -u origin main
-```
-
----
-
-## 📝 Explicación de Cada Comando
-
-1. **`git init`** - Inicializa Git en la carpeta actual
-2. **`git remote add origin ...`** - Conecta con tu repositorio de GitHub
-3. **`git pull ... --allow-unrelated-histories`** - Trae el contenido que ya existe (Server/) sin conflictos
-4. **`git add .`** - Agrega todos los archivos nuevos al staging
-5. **`git status`** - Muestra qué archivos se van a subir (para verificar)
-6. **`git commit -m "..."`** - Guarda los cambios con un mensaje
-7. **`git push -u origin main`** - Sube todo a GitHub
-
----
-
-## ⚠️ Si Algo Sale Mal
-
-### Si dice "remote origin already exists":
-```bash
-git remote remove origin
-git remote add origin https://github.com/Danny0592/lldmcantos-server.git
-```
-
-### Si hay conflictos durante el pull:
-```bash
-# Resuelve los conflictos manualmente, luego:
-git add .
-git commit -m "Resolver conflictos"
-git push -u origin main
-```
-
-### Si necesitas cambiar el mensaje del commit:
-```bash
-git commit --amend -m "Nuevo mensaje"
-git push -f origin main
-```
-
----
-
-## 🎯 Resultado Final
-
-Después de ejecutar estos comandos, en GitHub verás:
-
-```
-tu-repositorio/
-├── Server/              (ya existía)
-│   ├── index.js
-│   ├── database/
-│   └── ...
-├── LldmCantos/         (nuevo)
-│   ├── Models/
-│   ├── Views/
-│   ├── ViewModels/
-│   └── ...
-├── LldmCantos.xcodeproj/  (nuevo)
-├── .gitignore          (nuevo)
-└── *.md               (documentación)
-```
-
-¡Listo! 🚀
-
+Abre un Pull Request hacia main, describe las pruebas y revisa el diff completo. Espera a que pase **Validate backend** antes de integrar. Si falla, corrige en la misma rama con otro commit. Tras el despliegue comprueba [salud](https://lldmweb.onrender.com/health), [catálogo](https://lldmweb.onrender.com/canciones) y el PDF afectado.
