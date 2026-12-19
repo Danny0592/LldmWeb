@@ -1,6 +1,6 @@
 # Desarrollo y revisión del backend
 
-Trabaja desde la raíz de LldmWeb. Comprueba el remoto y el estado antes de cambiar de rama. Si hay trabajo pendiente, consérvalo y continúa en su rama cuando corresponda.
+Trabaja desde la raíz de lldmcantos-backend. Comprueba el remoto y el estado antes de cambiar de rama. Si hay trabajo pendiente, consérvalo y continúa en su rama cuando corresponda.
 
 ```sh
 git remote -v
