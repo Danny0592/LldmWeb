@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript)
 ![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?logo=render)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
-![Backend CI](https://github.com/Danny0592/LldmWeb/actions/workflows/ci.yml/badge.svg?branch=main)
+![Backend CI](https://github.com/Danny0592/lldmcantos-backend/actions/workflows/ci.yml/badge.svg?branch=main)
 
 ## Descripción
 
@@ -22,10 +22,10 @@ Las aplicaciones cliente se desarrollan y mantienen en repositorios independient
 - [Aplicación web](https://lldmcantos-web.vercel.app)
 - [Repositorio frontend web](https://github.com/Danny0592/lldmcantos-web)
 - [Repositorio aplicación iOS](https://github.com/Danny0592/lldmcantos-ios)
-- [Repositorio backend](https://github.com/Danny0592/LldmWeb)
+- [Repositorio backend](https://github.com/Danny0592/lldmcantos-backend)
 - [API de canciones](https://lldmweb.onrender.com/canciones)
 - [Estado del servidor](https://lldmweb.onrender.com/health)
-- [GitHub Actions](https://github.com/Danny0592/LldmWeb/actions)
+- [GitHub Actions](https://github.com/Danny0592/lldmcantos-backend/actions)
 
 ## Arquitectura del sistema
 
@@ -71,8 +71,8 @@ Los dos auxiliares de categorías se mantienen separados del arranque del servid
 Necesitas Git, npm y Node.js 18 o superior según el manifiesto. Usa Node.js 22 para reproducir CI y curl para las pruebas. Ejecuta el servidor desde la raíz porque Express resuelve `public` desde el directorio de trabajo.
 
 ```sh
-git clone https://github.com/Danny0592/LldmWeb.git lldmcantos-server
-cd lldmcantos-server
+git clone https://github.com/Danny0592/lldmcantos-backend.git
+cd lldmcantos-backend
 npm ci
 npm start
 ```
@@ -122,7 +122,7 @@ Al recargar, si el JSON falta, falla su lectura o está vacío, el servidor busc
 
 ## Despliegue en Render
 
-[render.yaml](render.yaml) declara el servicio web Node `lldmcantos-server`, plan gratuito, compilación con `npm install`, inicio con `npm start` y control de salud en `/health`. Configura BASE_URL manualmente (sync desactivado) y verifica que el servicio esté vinculado a la raíz de este repositorio y a main. El workflow solo valida el código. El despliegue depende de la configuración de Render.
+[render.yaml](render.yaml) declara el servicio web Node `lldmcantos-server`, plan gratuito, compilación con `npm install`, inicio con `npm start` y control de salud en `/health`. Actualmente, el servicio activo en Render se llama `LldmWeb` y responde en [https://lldmweb.onrender.com](https://lldmweb.onrender.com); tanto `LldmWeb` (servicio en Render) como `lldmcantos-server` (nombre declarado en `render.yaml`) son distintos del repositorio de GitHub `Danny0592/lldmcantos-backend`. Configura BASE_URL manualmente (sync desactivado) y verifica que el servicio esté vinculado a la raíz de este repositorio y a main. El workflow solo valida el código. El despliegue depende de la configuración de Render.
 
 ## CI/CD
 
@@ -149,7 +149,7 @@ Para integrar cambios se deben cumplir estos pasos.
 - Revisar los cambios antes de realizar el merge.
 
 La protección fue verificada mediante el Pull Request de
-prueba [#6](https://github.com/Danny0592/LldmWeb/pull/6),
+prueba [#6](https://github.com/Danny0592/lldmcantos-backend/pull/6),
 confirmando que GitHub bloquea la integración cuando
 la validación obligatoria falla.
 
@@ -164,7 +164,7 @@ Render se encarga del despliegue automático del backend cuando se integran camb
 4. En la aplicación iOS, comprueba la sincronización del catálogo, la búsqueda de canciones y la visualización de partituras PDF, verificando que se conservan los favoritos y el historial.
 
 
-En la validación del [PR #4](https://github.com/Danny0592/LldmWeb/pull/4), integrado con el commit `15d1f2a`, la ejecución #3 de GitHub Actions terminó correctamente en 9 segundos. Se observó el despliegue `Live` en Render y se comprobó el acceso a `/health`, al catálogo y al PDF en Render, así como la apertura de la partitura desde Vercel.
+En la validación del [PR #4](https://github.com/Danny0592/lldmcantos-backend/pull/4), integrado con el commit `15d1f2a`, la ejecución #3 de GitHub Actions terminó correctamente en 9 segundos. Se observó el despliegue `Live` en Render y se comprobó el acceso a `/health`, al catálogo y al PDF en Render, así como la apertura de la partitura desde Vercel.
 
 ## Seguridad
 
